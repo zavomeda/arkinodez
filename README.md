@@ -453,7 +453,7 @@ Su propósito es facilitar la representación, organización y documentación de
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:1f8fb0,45:164f61,100:0a0a0b&height=90&section=footer" width="100%" alt="Pie de página de Arkinodez"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:080d0a,50:103d2b,100:176b45&height=90&section=footer" width="100%" alt="Pie de página de Arkinodez"/>
 
 **ARKINODEZ — ZAVOMEDA**
 
