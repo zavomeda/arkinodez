@@ -3,8 +3,8 @@
 <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; border: 1px solid #00ff41;">
   <tr>
     <td align="center" valign="middle" bgcolor="#000000" style="border: none; padding: 0; background-color: #000000;">
-      <a href="assets/banners/arkinodez_svg.svg">
-        <img src="assets/banners/arkinodez_svg.svg" height="175" alt="Arkinodez Matrix Banner" style="display: block; border: none;" />
+      <a href="assets/banners/z1_portada.svg">
+        <img src="assets/banners/z1_portada.svg" height="175" alt="Arkinodez Matrix Banner" style="display: block; border: none;" />
       </a>
     </td>
     <td align="center" valign="middle" bgcolor="#000000" style="border: none; padding: 0; background-color: #000000;">
@@ -455,7 +455,11 @@ Su propósito es facilitar la representación, organización y documentación de
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:080d0a,50:103d2b,100:176b45&height=90&section=footer" width="100%" alt="Pie de página de Arkinodez"/>
+<a href="assets/banners/z2_pie_portada.svg">
+  <img src="assets/banners/z2_pie_portada.svg" width="100%" height="90" alt="Pie de página de Arkinodez" style="display: block; border: 1px solid #00ff41;" />
+</a>
+
+<br />
 
 **ARKINODEZ — ZAVOMEDA**
 
