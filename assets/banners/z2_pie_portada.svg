@@ -62,21 +62,95 @@
     <rect width="900" height="48" fill="url(#nebulaRight)"/>
     <rect width="900" height="48" fill="url(#grid)"/>
 
-    <!-- Lluvia digital sutil -->
-    <g font-family="monospace" font-size="8" fill="#00ff41" opacity="0.24">
-      <text x="52" y="-8">Z 1 0 1 0 1
-        <animate attributeName="y" values="-16;58" dur="5.2s" repeatCount="indefinite"/>
-      </text>
-      <text x="180" y="-20">0 1 Z 0 1
-        <animate attributeName="y" values="-28;58" dur="6.4s" begin="-2s" repeatCount="indefinite"/>
-      </text>
-      <text x="704" y="-12">1 Z 0 1 0
-        <animate attributeName="y" values="-20;58" dur="5.8s" begin="-1.4s" repeatCount="indefinite"/>
-      </text>
-      <text x="846" y="-18">Z 0 1 Z
-        <animate attributeName="y" values="-26;58" dur="6.1s" begin="-3s" repeatCount="indefinite"/>
-      </text>
-    </g>
+<!-- ================================================== -->
+<!-- ZAVOMEDA | DIGITAL RAIN                            -->
+<!-- Lluvia digital tecnológica                         -->
+<!-- ================================================== -->
+
+<g font-family="monospace" fill="#39FF88">
+
+  <!-- Capa de profundidad: caracteres secundarios -->
+  <g font-size="7" opacity="0.16">
+
+    <text x="52" y="-15">Z
+      <animate attributeName="y"
+        values="-20;62" dur="6s"
+        begin="-2s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="180" y="-25">420
+      <animate attributeName="y"
+        values="-30;62" dur="7.5s"
+        begin="-4s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="704" y="-18">Z
+      <animate attributeName="y"
+        values="-25;62" dur="6.8s"
+        begin="-1s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="846" y="-30">420
+      <animate attributeName="y"
+        values="-35;62" dur="8s"
+        begin="-5s" repeatCount="indefinite"/>
+    </text>
+
+  </g>
+
+  <!-- Capa principal: lluvia digital -->
+  <g font-size="9" opacity="0.30">
+
+    <text x="105" y="-10">Z
+      <animate attributeName="y"
+        values="-15;62" dur="5s"
+        begin="-1.5s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="260" y="-20">420
+      <animate attributeName="y"
+        values="-25;62" dur="6.2s"
+        begin="-3s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="620" y="-12">Z
+      <animate attributeName="y"
+        values="-17;62" dur="5.6s"
+        begin="-2.5s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="780" y="-25">420
+      <animate attributeName="y"
+        values="-30;62" dur="6.5s"
+        begin="-4s" repeatCount="indefinite"/>
+    </text>
+
+  </g>
+
+  <!-- Capa destacada: identidad ZAVOMEDA -->
+  <g font-size="10" font-weight="bold" opacity="0.42">
+
+    <text x="350" y="-15">Z
+      <animate attributeName="y"
+        values="-20;62" dur="5.8s"
+        begin="-3.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity"
+        values="0.2;1;0.2" dur="5.8s"
+        begin="-3.2s" repeatCount="indefinite"/>
+    </text>
+
+    <text x="490" y="-20">420
+      <animate attributeName="y"
+        values="-25;62" dur="6.4s"
+        begin="-1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity"
+        values="0.2;1;0.2" dur="6.4s"
+        begin="-1.8s" repeatCount="indefinite"/>
+    </text>
+
+  </g>
+
+</g>
 
     <!-- Onda luminosa animada -->
     <path fill="url(#waveGrad)" opacity="0.22">
