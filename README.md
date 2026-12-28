@@ -30,9 +30,9 @@ Una herramienta de escritorio para diseñar, organizar y documentar estructuras 
 
 ---
 
-# ARKINODEZ
+# ARKÍNODEZ
 
-Arkinodez es una aplicación de escritorio desarrollada en Python para la creación y visualización de arquitecturas basadas en nodos y tópicos sobre un lienzo interactivo.
+Arkínodez es una aplicación de escritorio desarrollada en Python para la creación y visualización de arquitecturas basadas en nodos y tópicos sobre un lienzo interactivo.
 
 Permite representar conexiones entre nodos, incorporar imágenes de referencia, organizar elementos y documentar cada componente mediante descripciones individuales.
 
@@ -40,7 +40,7 @@ Su enfoque está orientado al diseño conceptual, la planificación y la documen
 
 **Claridad estructural. Organización técnica. Diseño visual.**
 
-Arkinodez no implementa comunicación ROS real ni ejecuta nodos: funciona como una herramienta de representación y documentación visual.
+Arkínodez no implementa comunicación ROS real ni ejecuta nodos: funciona como una herramienta de representación y documentación visual.
 
 ## Contenido
 
@@ -461,7 +461,7 @@ Su propósito es facilitar la representación, organización y documentación de
 
 <br />
 
-**ARKINODEZ — ZAVOMEDA**
+**ARKÍNODEZ**
 
 *Independent Technology Ecosystem*
 
