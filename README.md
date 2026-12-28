@@ -1,11 +1,13 @@
 <div align="center">
 
-<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; border: 1px solid #176b45;">
+<table border="0" cellpadding="0" cellspacing="0" style="border-collapse: collapse; border: 1px solid #00ff41;">
   <tr>
-    <td align="center" valign="middle" bgcolor="#080d0a" style="border: none; padding: 0; background-color: #080d0a;">
-      <img src="https://capsule-render.vercel.app/api?type=waving&color=0:080d0a,50:103d2b,100:176b45&height=175&section=header&text=ARKINODEZ&fontSize=52&fontColor=e0f2e6&fontAlignY=38&desc=Visual%20ROS%20Architecture%20Designer&descSize=15&descAlignY=62&descColor=43d98b" height="175" alt="Arkinodez" style="display: block; border: none;" />
+    <td align="center" valign="middle" bgcolor="#000000" style="border: none; padding: 0; background-color: #000000;">
+      <a href="assets/banners/arkinodez_svg.svg">
+        <img src="assets/banners/arkinodez_svg.svg" height="175" alt="Arkinodez Matrix Banner" style="display: block; border: none;" />
+      </a>
     </td>
-    <td align="center" valign="middle" bgcolor="#080d0a" style="border: none; padding: 0; background-color: #080d0a;">
+    <td align="center" valign="middle" bgcolor="#000000" style="border: none; padding: 0; background-color: #000000;">
       <a href="assets/icons/logo1.jpeg">
         <img src="assets/icons/logo1.jpeg" height="175" alt="Arkinodez Logo" style="display: block; border: none;" />
       </a>
@@ -15,10 +17,10 @@
 
 <br />
 
-![Python](https://img.shields.io/badge/Python-3.x-20a464?style=for-the-badge&logo=python&logoColor=white&labelColor=0b110e)
-![Plataformas](https://img.shields.io/badge/Plataformas-Windows%20%7C%20Linux-20a464?style=for-the-badge&labelColor=0b110e)
-![Interfaz](https://img.shields.io/badge/Interfaz-Tkinter-176b45?style=for-the-badge&labelColor=0b110e)
-![Versión](https://img.shields.io/badge/Versión-1.0.0-20a464?style=for-the-badge&labelColor=0b110e)
+![Python](https://img.shields.io/badge/Python-3.x-00ff41?style=for-the-badge&logo=python&logoColor=000000&labelColor=050b07)
+![Plataformas](https://img.shields.io/badge/Plataformas-Windows%20%7C%20Linux-16a34a?style=for-the-badge&labelColor=050b07)
+![Interfaz](https://img.shields.io/badge/Interfaz-Tkinter-22c55e?style=for-the-badge&labelColor=050b07)
+![Versión](https://img.shields.io/badge/Versión-1.0.0-00ff41?style=for-the-badge&labelColor=050b07)
 
 **Editor visual de arquitecturas basadas en nodos y tópicos.**
 
