@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 90" width="900" height="90" role="img" aria-label="Zavomeda Matrix Footer Base">
+  <defs>
+    <linearGradient id="footerBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="50%" stop-color="#050b07" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+
+    <linearGradient id="footerWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#001a08">
+        <animate attributeName="stop-color" values="#001a08;#032b11;#001a08" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#0f5132">
+        <animate attributeName="stop-color" values="#0f5132;#16a34a;#0f5132" dur="6s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="100%" stop-color="#00ff41">
+        <animate attributeName="stop-color" values="#00ff41;#22c55e;#00ff41" dur="6s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+
+    <pattern id="footerScanlines" width="900" height="4" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="900" height="1.5" fill="#00ff41" opacity="0.06" />
+    </pattern>
+
+    <pattern id="footerGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#16a34a" stroke-width="0.5" opacity="0.14" />
+    </pattern>
+
+    <clipPath id="footerClip">
+      <rect x="0" y="0" width="900" height="90" rx="2" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#footerClip)">
+    <rect width="900" height="90" fill="url(#footerBg)" />
+    <rect width="900" height="90" fill="url(#footerGrid)" />
+
+    
+    <g font-family="&#39;Courier New&#39;, Consolas, monospace" font-size="10" fill="#00ff41" opacity="0.28">
+      <text x="48" y="-10">Z<tspan x="48" dy="12">Z</tspan><tspan x="48" dy="12">ZVM</tspan>
+        <animate attributeName="y" values="-40;115" dur="4.8s" repeatCount="indefinite" />
+      </text>
+      <text x="165" y="-25">Z<tspan x="165" dy="12">01</tspan><tspan x="165" dy="12">Z</tspan>
+        <animate attributeName="y" values="-50;115" dur="6.1s" begin="-1.8s" repeatCount="indefinite" />
+      </text>
+      <text x="725" y="-18">Z<tspan x="725" dy="12">Z</tspan><tspan x="725" dy="12">10</tspan>
+        <animate attributeName="y" values="-45;115" dur="5.4s" begin="-2.4s" repeatCount="indefinite" />
+      </text>
+      <text x="842" y="-30">Z<tspan x="842" dy="12">ZVM</tspan><tspan x="842" dy="12">Z</tspan>
+        <animate attributeName="y" values="-55;115" dur="6.6s" begin="-1.1s" repeatCount="indefinite" />
+      </text>
+    </g>
+
+    
+    <path fill="url(#footerWaveGrad)" opacity="0.52">
+      <animate attributeName="d" dur="6s" repeatCount="indefinite" values="
+          M0,36 Q225,14 450,38 T900,28 L900,90 L0,90 Z;
+          M0,24 Q225,54 450,26 T900,44 L900,90 L0,90 Z;
+          M0,36 Q225,14 450,38 T900,28 L900,90 L0,90 Z
+        " />
+    </path>
+
+    
+    <line x1="0" y1="0" x2="900" y2="0" stroke="#00ff41" stroke-width="1.2" opacity="0.3">
+      <animate attributeName="y1" values="0;90;0" dur="5.5s" repeatCount="indefinite" />
+      <animate attributeName="y2" values="0;90;0" dur="5.5s" repeatCount="indefinite" />
+    </line>
+
+    
+    <rect x="6" y="6" width="888" height="78" fill="none" stroke="#16a34a" stroke-width="1" opacity="0.5" />
+    <path d="M6,20 L6,6 L20,6 M880,6 L894,6 L894,20 M6,70 L6,84 L20,84 M880,84 L894,84 L894,70" fill="none" stroke="#00ff41" stroke-width="1.8" />
+
+    <rect width="900" height="90" fill="url(#footerScanlines)" pointer-events="none" />
+  </g>
+</svg>
