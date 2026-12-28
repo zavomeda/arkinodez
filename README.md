@@ -456,7 +456,7 @@ Su propósito es facilitar la representación, organización y documentación de
 <div align="center">
 
 <a href="assets/banners/z2_pie_portada.svg">
-  <img src="assets/banners/z2_pie_portada.svg" width="100%" height="90" alt="Pie de página de Arkinodez" style="display: block; border: 1px solid #00ff41;" />
+  <img src="assets/banners/z2_pie_portada.svg" width="100%" height="100" alt="Pie de página de Arkinodez" style="display: block; border: 1px solid #00ff41;" />
 </a>
 
 <br />
