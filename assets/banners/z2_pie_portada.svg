@@ -35,7 +35,6 @@
     <rect width="900" height="90" fill="url(#footerBg)" />
     <rect width="900" height="90" fill="url(#footerGrid)" />
 
-    
     <g font-family="&#39;Courier New&#39;, Consolas, monospace" font-size="10" fill="#00ff41" opacity="0.28">
       <text x="48" y="-10">Z<tspan x="48" dy="12">Z</tspan><tspan x="48" dy="12">ZVM</tspan>
         <animate attributeName="y" values="-40;115" dur="4.8s" repeatCount="indefinite" />
@@ -51,7 +50,6 @@
       </text>
     </g>
 
-    
     <path fill="url(#footerWaveGrad)" opacity="0.52">
       <animate attributeName="d" dur="6s" repeatCount="indefinite" values="
           M0,36 Q225,14 450,38 T900,28 L900,90 L0,90 Z;
@@ -60,15 +58,19 @@
         " />
     </path>
 
-    
     <line x1="0" y1="0" x2="900" y2="0" stroke="#00ff41" stroke-width="1.2" opacity="0.3">
       <animate attributeName="y1" values="0;90;0" dur="5.5s" repeatCount="indefinite" />
       <animate attributeName="y2" values="0;90;0" dur="5.5s" repeatCount="indefinite" />
     </line>
 
-    
     <rect x="6" y="6" width="888" height="78" fill="none" stroke="#16a34a" stroke-width="1" opacity="0.5" />
     <path d="M6,20 L6,6 L20,6 M880,6 L894,6 L894,20 M6,70 L6,84 L20,84 M880,84 L894,84 L894,70" fill="none" stroke="#00ff41" stroke-width="1.8" />
+
+    
+    <text x="450" y="49" text-anchor="middle" fill="#e8fff0" font-family="&#39;Courier New&#39;, Consolas, monospace" font-size="10" font-weight="700" letter-spacing="4" opacity="0.9">
+      MJVC
+    </text>
+    <line x1="425" y1="55" x2="475" y2="55" stroke="#00ff41" stroke-width="0.9" opacity="0.65" />
 
     <rect width="900" height="90" fill="url(#footerScanlines)" pointer-events="none" />
   </g>
