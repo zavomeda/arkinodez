@@ -79,7 +79,7 @@ Arkínodez no implementa comunicación ROS real ni ejecuta nodos: funciona como 
 
 ## Interfaz de usuario
 
-Arkinodez organiza su entorno de trabajo en dos áreas principales:
+Arkínodez organiza su entorno de trabajo en dos áreas principales:
 
 | Área | Función |
 |---|---|
@@ -104,7 +104,7 @@ La versión mínima exacta de Python no está fijada en el código fuente.
 
 ### Dependencias
 
-Arkinodez utiliza principalmente la biblioteca estándar de Python.
+Arkínodez utiliza principalmente la biblioteca estándar de Python.
 
 **Dependencia obligatoria**
 
@@ -154,7 +154,7 @@ python3 -m pip install Pillow reportlab
 
 ## Instalación
 
-Arkinodez puede ejecutarse directamente desde su código fuente, sin un proceso de instalación convencional.
+Arkínodez puede ejecutarse directamente desde su código fuente, sin un proceso de instalación convencional.
 
 Clona el repositorio:
 
@@ -203,7 +203,7 @@ El nombre del archivo principal debe coincidir con el utilizado en los comandos 
 
 ### 1. Crear una arquitectura
 
-Al iniciar Arkinodez, puedes crear un nuevo trabajo y acceder al editor visual.
+Al iniciar Arkínodez, puedes crear un nuevo trabajo y acceder al editor visual.
 
 Las herramientas principales permiten:
 
@@ -251,7 +251,7 @@ La selección de un elemento en el lienzo se refleja en su correspondiente tarje
 
 ### Conexiones múltiples
 
-Arkinodez permite representar varios tópicos entre un mismo par de nodos sin superponer todas las conexiones.
+Arkínodez permite representar varios tópicos entre un mismo par de nodos sin superponer todas las conexiones.
 
 Su distribución visual sigue este comportamiento:
 
@@ -264,7 +264,7 @@ Esta distribución facilita la lectura de arquitecturas con múltiples relacione
 
 ## Gestión de trabajos
 
-Arkinodez incorpora un sistema de administración de trabajos independientes.
+Arkínodez incorpora un sistema de administración de trabajos independientes.
 
 Cada trabajo dispone de:
 
@@ -285,7 +285,7 @@ Las operaciones disponibles incluyen:
 
 ## Archivos generados
 
-Arkinodez utiliza archivos JSON para conservar la estructura de cada trabajo y archivos PNG para almacenar las imágenes incorporadas.
+Arkínodez utiliza archivos JSON para conservar la estructura de cada trabajo y archivos PNG para almacenar las imágenes incorporadas.
 
 Los datos se organizan dentro de la carpeta `data/`, que se crea automáticamente durante la ejecución.
 
@@ -325,7 +325,7 @@ La ubicación definitiva de `data/` se determina automáticamente según las rut
 
 ## Exportación
 
-Arkinodez incorpora herramientas para generar documentación y recursos gráficos a partir del trabajo actual.
+Arkínodez incorpora herramientas para generar documentación y recursos gráficos a partir del trabajo actual.
 
 ### Exportación PNG
 
@@ -359,7 +359,7 @@ Formato generado: `.pdf`.
 
 ## Compatibilidad
 
-Arkinodez incorpora adaptaciones para distintos sistemas operativos, procurando mantener un comportamiento coherente de la interfaz y sus operaciones.
+Arkínodez incorpora adaptaciones para distintos sistemas operativos, procurando mantener un comportamiento coherente de la interfaz y sus operaciones.
 
 | Característica | Windows | Linux |
 |---|:---:|:---:|
@@ -393,7 +393,7 @@ Arkinodez incorpora adaptaciones para distintos sistemas operativos, procurando 
 
 ## Seguridad y confiabilidad
 
-Arkinodez incorpora mecanismos destinados a proteger la integridad de los trabajos y mantener un comportamiento estable durante la edición.
+Arkínodez incorpora mecanismos destinados a proteger la integridad de los trabajos y mantener un comportamiento estable durante la edición.
 
 Entre ellos:
 
@@ -409,7 +409,7 @@ Entre ellos:
 
 ## Arquitectura
 
-Arkinodez mantiene una arquitectura interna organizada por responsabilidades, distribuida en un único archivo Python.
+Arkínodez mantiene una arquitectura interna organizada por responsabilidades, distribuida en un único archivo Python.
 
 | Componente | Responsabilidad |
 |---|---|
@@ -427,7 +427,7 @@ La arquitectura separa las responsabilidades de persistencia, representación gr
 
 ## Limitaciones
 
-Arkinodez está diseñado para el diseño y la documentación visual de arquitecturas.
+Arkínodez está diseñado para el diseño y la documentación visual de arquitecturas.
 
 No realiza las siguientes operaciones:
 
