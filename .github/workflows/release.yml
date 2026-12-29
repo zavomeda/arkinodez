@@ -1,0 +1,256 @@
+name: Release ARKINODEZ
+
+on:
+  push:
+    tags: ["v*"]          # v1.0.0 -> compila, prueba y publica
+  workflow_dispatch:      # ejecución manual: compila y prueba, NO publica
+
+permissions:
+  contents: read
+
+env:
+  APP: Arkinodez
+  SCRIPT: Arkinodez/Arkinodez.py
+  LOGO: Arkinodez/assets/icons/logo1.jpeg   # único recurso que usa el código
+  PYTHON_VERSION: "3.12.10"
+  PYINSTALLER_VERSION: "6.21.0"
+
+jobs:
+  # ------------------------------------------------------------------ WINDOWS
+  windows:
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install -r requirements.txt "pyinstaller==$env:PYINSTALLER_VERSION"
+          if ($LASTEXITCODE) { exit 1 }
+
+      - name: Versión e icono
+        run: |
+          $ver = "0.0.0"
+          if ($env:GITHUB_REF_TYPE -eq "tag") {
+            if ($env:GITHUB_REF_NAME -notmatch '^v(\d+\.\d+\.\d+)$') { throw "La etiqueta debe ser como v1.0.0" }
+            $ver = $Matches[1]
+          }
+          "VERSION=$ver" >> $env:GITHUB_ENV
+          New-Item -ItemType Directory -Force build | Out-Null
+          python -c "from PIL import Image, ImageOps; i=Image.open('$env:LOGO').convert('RGB'); s=max(i.size); ImageOps.pad(i,(s,s),color='black').save('build/app.ico', sizes=[(16,16),(32,32),(48,48),(256,256)])"
+
+      - name: Compilar (portable y carpeta para el instalador)
+        run: |
+          $data = "$PWD/$env:LOGO" + ":assets/icons"
+          $common = @("--noconfirm", "--clean", "--windowed", "--name", $env:APP,
+                      "--icon", "$PWD/build/app.ico", "--add-data", $data)
+          pyinstaller @common --onefile --distpath dist/portable --workpath build/one --specpath build/one $env:SCRIPT
+          if ($LASTEXITCODE) { exit 1 }
+          pyinstaller @common --onedir --distpath dist/dir --workpath build/dir --specpath build/dir $env:SCRIPT
+          if ($LASTEXITCODE) { exit 1 }
+          if (-not (Test-Path "dist/dir/$env:APP/_internal/assets/icons/logo1.jpeg")) { throw "Falta el logo en el paquete" }
+
+      - name: Crear instalador (Inno Setup)
+        run: |
+          $iss = @'
+          [Setup]
+          AppId={{6F1C2B7E-9A4D-4E53-B1C8-2D7A5E90F314}
+          AppName=Arkinodez
+          AppVersion={#Ver}
+          DefaultDirName={localappdata}\Programs\Arkinodez
+          DefaultGroupName=Arkinodez
+          PrivilegesRequired=lowest
+          ArchitecturesAllowed=x64compatible
+          ArchitecturesInstallIn64BitMode=x64compatible
+          DisableProgramGroupPage=yes
+          SetupIconFile=app.ico
+          UninstallDisplayIcon={app}\Arkinodez.exe
+          OutputDir=..\release
+          OutputBaseFilename=Arkinodez-{#Ver}-windows-setup
+          Compression=lzma2
+          SolidCompression=yes
+
+          [Tasks]
+          Name: "desktopicon"; Description: "Crear acceso directo en el escritorio"
+
+          [Files]
+          Source: "..\dist\dir\Arkinodez\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
+
+          [Icons]
+          Name: "{group}\Arkinodez"; Filename: "{app}\Arkinodez.exe"; WorkingDir: "{app}"
+          Name: "{autodesktop}\Arkinodez"; Filename: "{app}\Arkinodez.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+          '@
+          Set-Content build/installer.iss $iss -Encoding utf8
+          New-Item -ItemType Directory -Force release | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DVer=$env:VERSION" build/installer.iss
+          if ($LASTEXITCODE) { exit 1 }
+          Copy-Item "dist/portable/$env:APP.exe" "release/$env:APP-$env:VERSION-windows-portable.exe"
+
+      - name: Probar portable e instalador
+        run: |
+          function Test-App($exe) {
+            $dir = Split-Path $exe
+            Start-Process $exe -WorkingDirectory $dir
+            $ok = $false
+            foreach ($i in 1..60) {
+              Start-Sleep 1
+              if (Get-Process $env:APP* -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -like "Arkinodez v*") { $ok = $true; break }
+            }
+            Get-Process $env:APP* -ErrorAction SilentlyContinue | Stop-Process -Force
+            Start-Sleep 2
+            if (-not $ok) { throw "No apareció la ventana: $exe" }
+            if (-not (Test-Path "$dir/data")) { throw "No se creó data/ junto a: $exe" }
+          }
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP/portable" | Out-Null
+          Copy-Item "release/$env:APP-$env:VERSION-windows-portable.exe" "$env:RUNNER_TEMP/portable/$env:APP.exe"
+          Test-App "$env:RUNNER_TEMP/portable/$env:APP.exe"
+          Start-Process "release/$env:APP-$env:VERSION-windows-setup.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Test-App "$env:LOCALAPPDATA\Programs\Arkinodez\Arkinodez.exe"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: windows
+          path: release/*
+          if-no-files-found: error
+
+  # -------------------------------------------------------------------- LINUX
+  # Se compila en Ubuntu 20.04 (la glibc más antigua) para que sirva en 22.04 y 24.04.
+  linux:
+    runs-on: ubuntu-24.04
+    container: ubuntu:20.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Librerías del sistema
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates openssl binutils \
+            tcl tk libtk8.6 libffi7 libsqlite3-0 libbz2-1.0 liblzma5 libreadline8 \
+            libncursesw6 libuuid1 libgdbm6 zlib1g libx11-6 libxft2 libfontconfig1 fonts-dejavu-core
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Instalar dependencias
+        run: python -m pip install -r requirements.txt "pyinstaller==$PYINSTALLER_VERSION"
+
+      - name: Compilar y empaquetar (.deb y .tar.gz)
+        shell: bash
+        run: |
+          VERSION=0.0.0
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then
+            [[ "$GITHUB_REF_NAME" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]] || { echo "La etiqueta debe ser como v1.0.0"; exit 1; }
+            VERSION="${BASH_REMATCH[1]}"
+          fi
+
+          pyinstaller --noconfirm --clean --windowed --onedir --name "$APP" \
+            --add-data "$PWD/$LOGO:assets/icons" \
+            --hidden-import PIL._tkinter_finder \
+            --distpath dist --workpath build --specpath build "$SCRIPT"
+          test -f "dist/$APP/_internal/assets/icons/logo1.jpeg"
+
+          mkdir -p release
+          tar -C dist -czf "release/$APP-$VERSION-linux-x86_64.tar.gz" "$APP"
+
+          PKG=build/pkg
+          mkdir -p $PKG/DEBIAN $PKG/opt/arkinodez $PKG/usr/bin $PKG/usr/share/applications $PKG/usr/share/pixmaps
+          cp -a "dist/$APP/." $PKG/opt/arkinodez/
+          ln -s /opt/arkinodez/Arkinodez $PKG/usr/bin/arkinodez
+          python -c "from PIL import Image, ImageOps; i=Image.open('$LOGO').convert('RGB'); s=max(i.size); ImageOps.pad(i,(s,s),color='black').resize((256,256)).save('$PKG/usr/share/pixmaps/arkinodez.png')"
+
+          printf '%s\n' "[Desktop Entry]" "Type=Application" "Name=Arkinodez" \
+            "Exec=arkinodez" "Icon=arkinodez" "Terminal=false" "Categories=Development;" \
+            > $PKG/usr/share/applications/arkinodez.desktop
+
+          printf '%s\n' "Package: arkinodez" "Version: $VERSION" "Architecture: amd64" \
+            "Maintainer: zavomeda <zavomeda@users.noreply.github.com>" \
+            "Depends: libc6 (>= 2.31), libx11-6, libxft2, libfontconfig1, fonts-dejavu-core" \
+            "Section: devel" "Priority: optional" "Description: Arkinodez, editor de nodos ROS" \
+            > $PKG/DEBIAN/control
+
+          chmod -R u=rwX,go=rX $PKG
+          dpkg-deb --root-owner-group --build $PKG "release/arkinodez_${VERSION}_amd64.deb"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux
+          path: release/*
+          if-no-files-found: error
+
+  # ------------------------------------------- VERIFICACIÓN EN CADA UBUNTU
+  test-linux:
+    needs: linux
+    runs-on: ubuntu-24.04
+    container: ubuntu:${{ matrix.ubuntu }}
+    strategy:
+      fail-fast: false
+      matrix:
+        ubuntu: ["20.04", "22.04", "24.04"]
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: linux
+          path: pkg
+
+      - name: Instalar el .deb y abrir la aplicación
+        shell: bash
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends ./pkg/*.deb xvfb xauth x11-utils
+          useradd -m tester
+          cat > /tmp/smoke.sh <<'SH'
+          set -e
+          cd "$HOME"
+          arkinodez > /tmp/app.log 2>&1 &
+          pid=$!
+          for i in $(seq 1 30); do
+            sleep 1
+            if xwininfo -root -tree | grep -q "Arkinodez v"; then
+              test -d "$HOME/.local/share/Arkinodez/data"
+              kill $pid
+              echo "OK: ventana abierta y data/ creada"
+              exit 0
+            fi
+          done
+          cat /tmp/app.log
+          exit 1
+          SH
+          su tester -c "xvfb-run -a bash /tmp/smoke.sh"
+
+  # ------------------------------------------------------------- PUBLICACIÓN
+  release:
+    if: github.ref_type == 'tag'
+    needs: [windows, test-linux]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: release
+          merge-multiple: true
+
+      - name: Publicar en GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd release
+          sha256sum * > SHA256SUMS.txt
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" * --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" * --verify-tag \
+              --title "ARKINODEZ $GITHUB_REF_NAME" --generate-notes
+          fi
