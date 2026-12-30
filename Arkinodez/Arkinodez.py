@@ -1,5 +1,5 @@
 """
-Arkinodez v1.0.0
+Arkínodez v1.0.0
 """
 
 import base64
@@ -63,7 +63,7 @@ if not (IS_WIN or IS_MAC):
 # SECCIÓN: MARCA
 # =========================================
 class Brand:
-    NAME = "Arkinodez v1.0.0"
+    NAME = "Arkínodez"
 
 
 # =========================================
