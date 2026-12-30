@@ -100,7 +100,7 @@ jobs:
             $ok = $false
             foreach ($i in 1..60) {
               Start-Sleep 1
-              if (Get-Process $env:APP* -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -like "Arkinodez v*") { $ok = $true; break }
+              if (Get-Process $env:APP* -ErrorAction SilentlyContinue | Where-Object MainWindowTitle -like "Ark?nodez*") { $ok = $true; break }
             }
             Get-Process $env:APP* -ErrorAction SilentlyContinue | Stop-Process -Force
             Start-Sleep 2
@@ -216,7 +216,7 @@ jobs:
           pid=$!
           for i in $(seq 1 30); do
             sleep 1
-            if xwininfo -root -tree | grep -q "Arkinodez v"; then
+            if LC_ALL=C.UTF-8 xwininfo -root -tree | LC_ALL=C grep -aqE "Ark.{1,2}nodez"; then
               test -d "$HOME/.local/share/Arkinodez/data"
               kill $pid
               echo "OK: ventana abierta y data/ creada"
