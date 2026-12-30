@@ -1,5 +1,5 @@
 """
-Arkínodez v1.0.0
+Arkinodez v1.0.0
 """
 
 import base64
