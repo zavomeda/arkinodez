@@ -17,10 +17,10 @@
 
 <br />
 
-![Python](https://img.shields.io/badge/Python-3.x-00ff41?style=for-the-badge&logo=python&logoColor=000000&labelColor=050b07)
-![Plataformas](https://img.shields.io/badge/Plataformas-Windows%20%7C%20Linux-16a34a?style=for-the-badge&labelColor=050b07)
-![Interfaz](https://img.shields.io/badge/Interfaz-Tkinter-22c55e?style=for-the-badge&labelColor=050b07)
-![Versión](https://img.shields.io/badge/Versión-1.0.0-00ff41?style=for-the-badge&labelColor=050b07)
+![Python](https://img.shields.io/badge/Python-3.x-14532d?style=for-the-badge&logo=python&logoColor=9ca3af&labelColor=000000)
+![Plataformas](https://img.shields.io/badge/Plataformas-Windows%20%7C%20Linux-4b5563?style=for-the-badge&labelColor=000000)
+![Interfaz](https://img.shields.io/badge/Interfaz-Tkinter-166534?style=for-the-badge&labelColor=000000)
+![Versión](https://img.shields.io/badge/Versión-1.0.0-14532d?style=for-the-badge&labelColor=000000)
 
 **Editor visual de arquitecturas basadas en nodos y tópicos.**
 
@@ -42,10 +42,16 @@ Su enfoque está orientado al diseño conceptual, la planificación y la documen
 
 Arkínodez no implementa comunicación ROS real ni ejecuta nodos: funciona como una herramienta de representación y documentación visual.
 
+<!-- IMAGEN: Vista general de Arkínodez. Reemplaza el src por tu captura (.png) -->
+<p align="center">
+  <img src="assets/screenshots/vista_general.svg" width="80%" alt="Vista general de Arkínodez" />
+</p>
+
 ## Contenido
 
 - [Características](#características)
 - [Interfaz de usuario](#interfaz-de-usuario)
+- [Descargas](#descargas)
 - [Requisitos](#requisitos)
 - [Instalación](#instalación)
 - [Uso](#uso)
@@ -88,7 +94,113 @@ Arkínodez organiza su entorno de trabajo en dos áreas principales:
 
 La interfaz permite trabajar con los elementos gráficos y sus descripciones de manera sincronizada, manteniendo una única referencia de selección.
 
+## Descargas
+
+Arkínodez **v1.0.0** está disponible como aplicación lista para usar. Con estos paquetes no necesitas clonar el repositorio ni instalar Python.
+
+| Sistema | Paquete | Recomendado para | Tamaño | Enlace |
+|---|---|---|---|---|
+| Windows (x64) | Instalador | Uso habitual en el equipo. | 16,7 MB | [Descargar](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/Arkinodez-1.0.0-windows-setup.exe) |
+| Windows (x64) | Portable | Ejecutar sin instalar. | 21,5 MB | [Descargar](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/Arkinodez-1.0.0-windows-portable.exe) |
+| Ubuntu / Debian (x86_64) | `.deb` | Instalación integrada al sistema. | 27,4 MB | [Descargar](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/arkinodez_1.0.0_amd64.deb) |
+| Linux (x86_64) | `.tar.gz` | Ejecutar sin instalar. | 37,5 MB | [Descargar](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/Arkinodez-1.0.0-linux-x86_64.tar.gz) |
+
+**Arquitectura:** los paquetes son para equipos de 64 bits (x64, llamado también x86_64 o amd64). No hay versión para 32 bits ni para ARM.
+
+### Windows (x64)
+
+[![Instalador](https://img.shields.io/badge/Descargar-Instalador-0b2e59?style=for-the-badge&labelColor=000000)](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/Arkinodez-1.0.0-windows-setup.exe) [![Portable](https://img.shields.io/badge/Descargar-Portable-4b5563?style=for-the-badge&labelColor=000000)](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/Arkinodez-1.0.0-windows-portable.exe)
+
+**Opción A: instalador**
+
+1. Descarga `Arkinodez-1.0.0-windows-setup.exe`.
+2. Abre la carpeta **Descargas** y haz doble clic en el archivo.
+3. Sigue los pasos del asistente de instalación.
+4. Abre **Arkínodez** desde el menú Inicio.
+
+**Opción B: versión portable**
+
+1. Descarga `Arkinodez-1.0.0-windows-portable.exe`.
+2. Muévelo a una carpeta donde tengas permisos de escritura.
+3. Haz doble clic para ejecutarlo.
+
+**Nota:** Si Windows SmartScreen muestra una advertencia, verifica la integridad del archivo y después selecciona **Más información → Ejecutar de todas formas**.
+
+<!-- IMAGEN: Instalación en Windows. Reemplaza el src por tu captura (.png) -->
+<p align="center">
+  <img src="assets/screenshots/instalacion_windows.svg" width="80%" alt="Instalación en Windows" />
+</p>
+
+### Ubuntu / Debian (x86_64)
+
+[![Paquete DEB](https://img.shields.io/badge/Descargar-Paquete%20DEB-0b2e59?style=for-the-badge&labelColor=000000)](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/arkinodez_1.0.0_amd64.deb)
+
+1. Descarga `arkinodez_1.0.0_amd64.deb`.
+2. Abre una terminal y accede a la carpeta de descargas (puede llamarse `Descargas` o `Downloads`):
+
+```bash
+cd ~/Descargas
+```
+
+3. Instala el paquete:
+
+```bash
+sudo apt install ./arkinodez_1.0.0_amd64.deb
+```
+
+4. Abre **Arkínodez** desde el menú de aplicaciones o ejecuta:
+
+```bash
+arkinodez
+```
+
+### Linux (x86_64, versión comprimida)
+
+[![TAR.GZ](https://img.shields.io/badge/Descargar-TAR.GZ-4b5563?style=for-the-badge&labelColor=000000)](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/Arkinodez-1.0.0-linux-x86_64.tar.gz)
+
+1. Descarga `Arkinodez-1.0.0-linux-x86_64.tar.gz`.
+2. Abre una terminal en la carpeta de descargas.
+3. Extrae el contenido:
+
+```bash
+tar -xzf Arkinodez-1.0.0-linux-x86_64.tar.gz
+```
+
+4. Ejecuta la aplicación:
+
+```bash
+cd Arkinodez
+./Arkinodez
+```
+
+**Nota:** Conserva la carpeta `_internal/` junto al ejecutable.
+
+<!-- IMAGEN: Arkínodez en Linux. Reemplaza el src por tu captura (.png) -->
+<p align="center">
+  <img src="assets/screenshots/ejecucion_linux.svg" width="80%" alt="Arkínodez en Linux" />
+</p>
+
+### Verificar la descarga (opcional)
+
+Descarga [`SHA256SUMS.txt`](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/SHA256SUMS.txt) en la misma carpeta que el paquete.
+
+**Linux**
+
+```bash
+sha256sum -c SHA256SUMS.txt --ignore-missing
+```
+
+**Windows (PowerShell)**
+
+```powershell
+Get-FileHash .\Arkinodez-1.0.0-windows-setup.exe -Algorithm SHA256
+```
+
+Compara el resultado con la línea correspondiente de `SHA256SUMS.txt`. Para la versión portable, cambia el nombre del archivo en el comando.
+
 ## Requisitos
+
+Los siguientes requisitos aplican a la ejecución desde el código fuente.
 
 ### Requisitos mínimos
 
@@ -154,7 +266,7 @@ python3 -m pip install Pillow reportlab
 
 ## Instalación
 
-Arkínodez puede ejecutarse directamente desde su código fuente, sin un proceso de instalación convencional.
+Además de los paquetes de [Descargas](#descargas), Arkínodez puede ejecutarse directamente desde su código fuente.
 
 Clona el repositorio:
 
@@ -262,6 +374,11 @@ Su distribución visual sigue este comportamiento:
 
 Esta distribución facilita la lectura de arquitecturas con múltiples relaciones entre componentes.
 
+<!-- IMAGEN: Editor de nodos y tópicos. Reemplaza el src por tu captura (.png) -->
+<p align="center">
+  <img src="assets/screenshots/editor_nodos.svg" width="80%" alt="Editor de nodos y tópicos" />
+</p>
+
 ## Gestión de trabajos
 
 Arkínodez incorpora un sistema de administración de trabajos independientes.
@@ -356,6 +473,11 @@ Genera un documento que integra:
 Formato generado: `.pdf`.
 
 **Requisitos:** Pillow y ReportLab.
+
+<!-- IMAGEN: Ejemplo de exportación PNG / PDF. Reemplaza el src por tu captura (.png) -->
+<p align="center">
+  <img src="assets/screenshots/exportacion.svg" width="80%" alt="Ejemplo de exportación PNG / PDF" />
+</p>
 
 ## Compatibilidad
 
@@ -458,11 +580,5 @@ Su propósito es facilitar la representación, organización y documentación de
 <a href="assets/banners/z2_pie_portada.svg">
   <img src="assets/banners/z2_pie_portada.svg" width="100%" height="100" alt="Pie de página de Arkinodez" style="display: block; border: 1px solid #00ff41;" />
 </a>
-
-<br />
-
-**ARKÍNODEZ**
-
-*Independent Technology Ecosystem*
 
 </div>
