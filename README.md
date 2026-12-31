@@ -105,7 +105,7 @@ Arkínodez **v1.0.0** está disponible como aplicación lista para usar. Con est
 | Ubuntu / Debian (x86_64) | `.deb` | Instalación integrada al sistema. | 27,4 MB | [Descargar](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/arkinodez_1.0.0_amd64.deb) |
 | Linux (x86_64) | `.tar.gz` | Ejecutar sin instalar. | 37,5 MB | [Descargar](https://github.com/zavomeda/Arkinodez/releases/download/v1.0.0/Arkinodez-1.0.0-linux-x86_64.tar.gz) |
 
-**Arquitectura:** los paquetes son para equipos de 64 bits (x64, llamado también x86_64 o amd64). No hay versión para 32 bits ni para ARM.
+**Arquitectura:** Arquitectura: los paquetes listos para usar están compilados para equipos de 64 bits (x64, también llamado x86_64 o amd64). Esto no limita el uso de Arkínodez: es de código abierto, así que en otras arquitecturas, como 32 bits o ARM, puedes probar a ejecutarlo o compilarlo desde el código fuente. También puedes modificarlo y apoyarte en una inteligencia artificial para adaptarlo a tus necesidades.
 
 ### Windows (x64)
 
@@ -126,10 +126,10 @@ Arkínodez **v1.0.0** está disponible como aplicación lista para usar. Con est
 
 **Nota:** Si Windows SmartScreen muestra una advertencia, verifica la integridad del archivo y después selecciona **Más información → Ejecutar de todas formas**.
 
-<!-- IMAGEN: Instalación en Windows. Reemplaza el src por tu captura (.png) -->
+<!-- IMAGEN: Instalación en Windows. Reemplaza el src por tu captura (.png) 
 <p align="center">
   <img src="assets/screenshots/instalacion_windows.svg" width="80%" alt="Instalación en Windows" />
-</p>
+</p> -->
 
 ### Ubuntu / Debian (x86_64)
 
@@ -175,10 +175,10 @@ cd Arkinodez
 
 **Nota:** Conserva la carpeta `_internal/` junto al ejecutable.
 
-<!-- IMAGEN: Arkínodez en Linux. Reemplaza el src por tu captura (.png) -->
+<!-- IMAGEN: Arkínodez en Linux. Reemplaza el src por tu captura (.png)
 <p align="center">
   <img src="assets/screenshots/ejecucion_linux.svg" width="80%" alt="Arkínodez en Linux" />
-</p>
+</p> -->
 
 ### Verificar la descarga (opcional)
 
