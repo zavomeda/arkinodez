@@ -44,7 +44,7 @@ Arkínodez no implementa comunicación ROS real ni ejecuta nodos: funciona como 
 
 <!-- IMAGEN: Vista general de Arkínodez. Reemplaza el src por tu captura (.png) -->
 <p align="center">
-  <img src="assets/screenshots/vista_general.svg" width="80%" alt="Vista general de Arkínodez" />
+  <img src="assets/screenshots/scr1.png" width="80%" alt="Vista general de Arkínodez" />
 </p>
 
 ## Contenido
@@ -376,7 +376,7 @@ Esta distribución facilita la lectura de arquitecturas con múltiples relacione
 
 <!-- IMAGEN: Editor de nodos y tópicos. Reemplaza el src por tu captura (.png) -->
 <p align="center">
-  <img src="assets/screenshots/editor_nodos.svg" width="80%" alt="Editor de nodos y tópicos" />
+  <img src="assets/screenshots/scr2.png" width="80%" alt="Editor de nodos y tópicos" />
 </p>
 
 ## Gestión de trabajos
@@ -460,6 +460,11 @@ Formato generado: `.png`.
 
 **Requisito:** Pillow.
 
+<!-- IMAGEN: Ejemplo de exportación PNG / PDF. Reemplaza el src por tu captura (.png) -->
+<p align="center">
+  <img src="assets/screenshots/scr3.png" width="80%" alt="Ejemplo de exportación PNG / PDF" />
+</p>
+
 ### Exportación PDF
 
 Genera un documento que integra:
@@ -476,7 +481,11 @@ Formato generado: `.pdf`.
 
 <!-- IMAGEN: Ejemplo de exportación PNG / PDF. Reemplaza el src por tu captura (.png) -->
 <p align="center">
-  <img src="assets/screenshots/exportacion.svg" width="80%" alt="Ejemplo de exportación PNG / PDF" />
+  <img src="assets/screenshots/scr4.png" width="80%" alt="Ejemplo de exportación PNG / PDF" />
+</p>
+
+<p align="center">
+  <img src="assets/screenshots/scr5.png" width="80%" alt="Ejemplo de exportación PNG / PDF" />
 </p>
 
 ## Compatibilidad
